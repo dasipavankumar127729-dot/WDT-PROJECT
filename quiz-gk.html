@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General Knowledge Quiz – QuizVerse</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="quiz-shared.css" rel="stylesheet">
+</head>
+<body>
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-icon">🧠</div>
+    <span class="nav-name">QuizVerse</span>
+  </a>
+  <div class="nav-right">
+    <button class="btn-sound" id="soundToggle" title="Toggle sound">🔊</button>
+    <button class="btn-dm" id="dmToggle"><i class="fas fa-moon" id="dmIcon"></i></button>
+    <a href="index.html" class="btn-back">← Home</a>
+  </div>
+</nav>
+
+<!-- INSTRUCTION MODAL -->
+<div class="instruction-modal" id="instructionModal">
+  <div class="modal-box">
+    <span class="modal-icon">🌍</span>
+    <h2>General Knowledge Quiz</h2>
+    <p>Test your knowledge of world history, science, geography, sports, and culture across 20 challenging questions.</p>
+    <ul class="modal-rules">
+      <li><span>📝</span> 20 multiple-choice questions</li>
+      <li><span>⏱️</span> 30 seconds per question</li>
+      <li><span>🏆</span> 5 points per correct answer (100 total)</li>
+      <li><span>💡</span> Instant feedback with explanation</li>
+      <li><span>💾</span> Score saved automatically</li>
+    </ul>
+    <button class="btn-start" id="startBtn">Start Quiz →</button>
+  </div>
+</div>
+
+<!-- QUIZ CONTAINER -->
+<div class="quiz-page-wrap" id="quizContainer" style="display:none">
+  <div class="quiz-header">
+    <div class="quiz-category">🌍 General Knowledge</div>
+    <div class="quiz-meta">
+      <span id="questionNum">1 / 20</span>
+      <span class="score-badge">Score: <span id="currentScore">0</span></span>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+  <div class="timer-wrap">
+    <div class="timer-svg-wrap">
+      <svg width="60" height="60" viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="20" fill="none" stroke="var(--border)" stroke-width="5"/>
+        <circle id="timerRing" cx="30" cy="30" r="20" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-num" id="timerDisplay">30</div>
+    </div>
+  </div>
+  <div class="question-card">
+    <div class="question-text" id="questionText">Loading question…</div>
+  </div>
+  <div class="feedback-banner" id="feedbackBanner"></div>
+  <div class="options-grid" id="optionsGrid"></div>
+</div>
+
+<!-- RESULT CONTAINER -->
+<div class="quiz-page-wrap" id="resultContainer" style="display:none"></div>
+
+<script>
+window.QUIZ_CONFIG = { category:'General Knowledge', timePerQuestion:30, pointsPerQuestion:5 };
+window.QUIZ_DATA = [
+  { question:"What is the capital city of Australia?", options:["Sydney","Melbourne","Canberra","Brisbane"], correctIndex:2, explanation:"Canberra became the capital in 1913, chosen as a compromise between Sydney and Melbourne." },
+  { question:"Which planet in our solar system has the most moons?", options:["Jupiter","Saturn","Uranus","Neptune"], correctIndex:1, explanation:"Saturn has 146 confirmed moons as of 2024, surpassing Jupiter." },
+  { question:"Who painted the Mona Lisa?", options:["Michelangelo","Raphael","Leonardo da Vinci","Caravaggio"], correctIndex:2, explanation:"Leonardo da Vinci painted the Mona Lisa between 1503–1519." },
+  { question:"What is the longest river in the world?", options:["Amazon","Congo","Mississippi","Nile"], correctIndex:3, explanation:"The Nile stretches approximately 6,650 km through northeastern Africa." },
+  { question:"In which year did World War II end?", options:["1943","1944","1945","1946"], correctIndex:2, explanation:"WWII ended in 1945 — in Europe on May 8 (V-E Day) and in the Pacific on September 2 (V-J Day)." },
+  { question:"Which element has the chemical symbol 'Au'?", options:["Silver","Gold","Aluminum","Argon"], correctIndex:1, explanation:"'Au' comes from the Latin word 'aurum', meaning gold." },
+  { question:"What is the smallest country in the world by area?", options:["Monaco","San Marino","Liechtenstein","Vatican City"], correctIndex:3, explanation:"Vatican City covers just 0.44 km² in Rome, Italy." },
+  { question:"Which ancient wonder was located in Alexandria, Egypt?", options:["Colossus of Rhodes","Hanging Gardens","Great Lighthouse","Temple of Artemis"], correctIndex:2, explanation:"The Lighthouse of Alexandria (Pharos) guided ships for centuries before collapsing from earthquakes." },
+  { question:"What is the hardest natural substance on Earth?", options:["Quartz","Iron","Diamond","Corundum"], correctIndex:2, explanation:"Diamond scores 10 on the Mohs hardness scale, making it the hardest known natural material." },
+  { question:"In which country was the game of chess invented?", options:["China","Persia","Egypt","India"], correctIndex:3, explanation:"Chess originated in India around the 6th century AD as 'Chaturanga'." },
+  { question:"What is the speed of light in a vacuum (approx.)?", options:["300,000 km/s","150,000 km/s","500,000 km/s","200,000 km/s"], correctIndex:0, explanation:"Light travels at approximately 299,792 km/s in a vacuum." },
+  { question:"Which country has won the most FIFA World Cup titles?", options:["Germany","Argentina","Italy","Brazil"], correctIndex:3, explanation:"Brazil has won the FIFA World Cup 5 times (1958, 1962, 1970, 1994, 2002)." },
+  { question:"What is the largest organ in the human body?", options:["Liver","Brain","Lungs","Skin"], correctIndex:3, explanation:"The skin (integumentary system) is the largest organ, covering about 2 m² in adults." },
+  { question:"Which gas do plants absorb from the atmosphere during photosynthesis?", options:["Oxygen","Nitrogen","Carbon Dioxide","Hydrogen"], correctIndex:2, explanation:"Plants absorb CO₂ and release oxygen during photosynthesis using sunlight." },
+  { question:"Who wrote the play 'Romeo and Juliet'?", options:["Charles Dickens","William Shakespeare","Jane Austen","Oscar Wilde"], correctIndex:1, explanation:"William Shakespeare wrote Romeo and Juliet around 1594–1596." },
+  { question:"What is the largest ocean on Earth?", options:["Atlantic","Indian","Arctic","Pacific"], correctIndex:3, explanation:"The Pacific Ocean covers over 165 million km², more than all land areas combined." },
+  { question:"How many bones are in the adult human body?", options:["196","206","216","226"], correctIndex:1, explanation:"An adult human body has 206 bones. Babies are born with about 270–300 bones." },
+  { question:"Which country is known as the Land of the Rising Sun?", options:["China","South Korea","Japan","Vietnam"], correctIndex:2, explanation:"Japan is called 'Land of the Rising Sun' (Nihon/Nippon) because it lies to the east." },
+  { question:"What year did the Berlin Wall fall?", options:["1987","1988","1989","1990"], correctIndex:2, explanation:"The Berlin Wall fell on November 9, 1989, reunifying East and West Germany." },
+  { question:"Which scientist developed the theory of general relativity?", options:["Isaac Newton","Niels Bohr","Albert Einstein","Max Planck"], correctIndex:2, explanation:"Albert Einstein published his General Theory of Relativity in 1915." },
+];
+</script>
+<script src="quiz-engine.js"></script>
+<script>QuizEngine.init();</script>
+</body>
+</html>

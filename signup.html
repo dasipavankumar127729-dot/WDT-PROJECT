@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up – QuizVerse</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --cream: #f5f0e8;
+    --gold: #e8b84b;
+    --gold-dark: #c99a2e;
+    --muted: #6b6b7a;
+    --card-bg: #ffffff;
+    --border: #e2ddd4;
+    --error: #e05252;
+    --success: #4caf85;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* Decorative background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,184,75,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; left: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(10,10,15,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .page-wrapper {
+    width: 100%; max-width: 1100px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 40px 20px;
+  }
+  .auth-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: 0 24px 80px rgba(10,10,15,0.12);
+    overflow: hidden;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    animation: slideUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Left panel */
+  .auth-panel {
+    background: var(--ink);
+    padding: 60px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .auth-panel::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,184,75,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .auth-panel::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(232,184,75,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative; z-index: 1;
+  }
+  .brand-icon {
+    width: 44px; height: 44px;
+    background: var(--gold);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .brand-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .panel-content { position: relative; z-index: 1; }
+  .panel-content h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 3vw, 38px);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .panel-content h2 span { color: var(--gold); }
+  .panel-content p {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .panel-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    position: relative; z-index: 1;
+  }
+  .stat-chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .stat-chip .num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--gold);
+  }
+  .stat-chip .label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+  /* Right panel – form */
+  .auth-form-wrap {
+    padding: 60px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .form-header { margin-bottom: 32px; }
+  .form-header h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .form-header p { color: var(--muted); font-size: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field-group { margin-bottom: 18px; }
+  .field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 7px;
+    letter-spacing: 0.2px;
+  }
+  .field-wrap {
+    position: relative;
+  }
+  .field-wrap i {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+    pointer-events: none;
+    transition: color 0.2s;
+  }
+  .field-wrap.toggle-wrap .toggle-pw {
+    position: absolute;
+    right: 14px; top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    pointer-events: auto;
+    padding: 0;
+    transition: color 0.2s;
+  }
+  .field-wrap.toggle-wrap .toggle-pw:hover { color: var(--gold-dark); }
+  .form-control-custom {
+    width: 100%;
+    padding: 11px 14px 11px 40px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: #faf9f7;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .form-control-custom:focus {
+    border-color: var(--gold);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(232,184,75,0.15);
+  }
+  .form-control-custom.is-invalid {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(224,82,82,0.12);
+  }
+  .form-control-custom.is-valid {
+    border-color: var(--success);
+    box-shadow: 0 0 0 3px rgba(76,175,133,0.12);
+  }
+  .field-wrap:focus-within i { color: var(--gold-dark); }
+  .err-msg {
+    display: none;
+    font-size: 12px;
+    color: var(--error);
+    margin-top: 5px;
+  }
+  .err-msg.show { display: block; }
+  /* Password strength */
+  .pw-strength { margin-top: 8px; }
+  .pw-bars {
+    display: flex; gap: 5px; margin-bottom: 4px;
+  }
+  .pw-bar {
+    height: 4px; flex: 1; border-radius: 99px;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .pw-bar.active-weak { background: var(--error); }
+  .pw-bar.active-fair { background: #f0a500; }
+  .pw-bar.active-good { background: var(--gold); }
+  .pw-bar.active-strong { background: var(--success); }
+  .pw-label { font-size: 11px; color: var(--muted); }
+  /* Submit button */
+  .btn-submit {
+    width: 100%;
+    padding: 13px;
+    background: var(--ink);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    margin-top: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-submit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232,184,75,0.15) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .btn-submit:hover { background: #1a1a28; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(10,10,15,0.2); }
+  .btn-submit:hover::after { opacity: 1; }
+  .btn-submit:active { transform: translateY(0); }
+  .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .divider span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .social-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-social {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .btn-social:hover { border-color: var(--gold); box-shadow: 0 2px 12px rgba(232,184,75,0.15); color: var(--ink); }
+  .login-link { text-align: center; font-size: 13px; color: var(--muted); margin-top: 20px; }
+  .login-link a { color: var(--gold-dark); font-weight: 600; text-decoration: none; }
+  .login-link a:hover { text-decoration: underline; }
+  /* Checkbox */
+  .check-group { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 18px; }
+  .check-group input[type="checkbox"] { accent-color: var(--gold); width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; cursor: pointer; }
+  .check-group label { font-size: 13px; color: var(--muted); cursor: pointer; line-height: 1.5; }
+  .check-group label a { color: var(--gold-dark); text-decoration: none; }
+  /* Toast */
+  .toast-box {
+    position: fixed;
+    top: 24px; right: 24px;
+    background: var(--ink);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 8px 32px rgba(10,10,15,0.25);
+    transform: translateY(-20px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+    z-index: 9999;
+    display: flex; align-items: center; gap: 10px;
+    pointer-events: none;
+  }
+  .toast-box.show { transform: translateY(0); opacity: 1; }
+  .toast-box.success { background: var(--success); }
+  .toast-box.error { background: var(--error); }
+  @media (max-width: 768px) {
+    .auth-card { grid-template-columns: 1fr; }
+    .auth-panel { display: none; }
+    .auth-form-wrap { padding: 40px 28px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="auth-card">
+    <!-- Left decorative panel -->
+    <div class="auth-panel">
+      <div class="brand">
+        <div class="brand-icon">🧠</div>
+        <span class="brand-name">QuizVerse</span>
+      </div>
+      <div class="panel-content">
+        <h2>Challenge Your <span>Mind</span> Every Day</h2>
+        <p>Join thousands of curious learners. Test your knowledge across GK, tech, aptitude, and more — track your progress and climb the leaderboard.</p>
+      </div>
+      <div class="panel-stats">
+        <div class="stat-chip">
+          <div class="num">50K+</div>
+          <div class="label">Active Users</div>
+        </div>
+        <div class="stat-chip">
+          <div class="num">200+</div>
+          <div class="label">Quiz Topics</div>
+        </div>
+        <div class="stat-chip">
+          <div class="num">1M+</div>
+          <div class="label">Questions Solved</div>
+        </div>
+        <div class="stat-chip">
+          <div class="num">4.9★</div>
+          <div class="label">Avg. Rating</div>
+        </div>
+      </div>
+    </div>
+    <!-- Right form panel -->
+    <div class="auth-form-wrap">
+      <div class="form-header">
+        <h3>Create your account</h3>
+        <p>Fill in the details below to get started for free.</p>
+      </div>
+      <form id="signupForm" novalidate autocomplete="off">
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="firstName">First Name</label>
+            <div class="field-wrap">
+              <i class="fas fa-user"></i>
+              <input type="text" id="firstName" class="form-control-custom" placeholder="John">
+            </div>
+            <span class="err-msg" id="errFirst">First name is required.</span>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="lastName">Last Name</label>
+            <div class="field-wrap">
+              <i class="fas fa-user"></i>
+              <input type="text" id="lastName" class="form-control-custom" placeholder="Doe">
+            </div>
+            <span class="err-msg" id="errLast">Last name is required.</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="username">Username</label>
+          <div class="field-wrap">
+            <i class="fas fa-at"></i>
+            <input type="text" id="username" class="form-control-custom" placeholder="johndoe99">
+          </div>
+          <span class="err-msg" id="errUsername">Username must be 3–16 alphanumeric characters.</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="email">Email Address</label>
+          <div class="field-wrap">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="email" class="form-control-custom" placeholder="john@email.com">
+          </div>
+          <span class="err-msg" id="errEmail">Please enter a valid email address.</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="password">Password</label>
+          <div class="field-wrap toggle-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" class="form-control-custom" placeholder="Min. 8 characters">
+            <button type="button" class="toggle-pw" onclick="togglePw('password','eyeIcon1')"><i id="eyeIcon1" class="fas fa-eye"></i></button>
+          </div>
+          <div class="pw-strength" id="pwStrength" style="display:none">
+            <div class="pw-bars">
+              <div class="pw-bar" id="bar1"></div>
+              <div class="pw-bar" id="bar2"></div>
+              <div class="pw-bar" id="bar3"></div>
+              <div class="pw-bar" id="bar4"></div>
+            </div>
+            <span class="pw-label" id="pwLabel">Weak</span>
+          </div>
+          <span class="err-msg" id="errPassword">Password must be at least 8 characters with a number and symbol.</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="confirmPw">Confirm Password</label>
+          <div class="field-wrap toggle-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="confirmPw" class="form-control-custom" placeholder="Repeat your password">
+            <button type="button" class="toggle-pw" onclick="togglePw('confirmPw','eyeIcon2')"><i id="eyeIcon2" class="fas fa-eye"></i></button>
+          </div>
+          <span class="err-msg" id="errConfirm">Passwords do not match.</span>
+        </div>
+        <div class="check-group">
+          <input type="checkbox" id="terms">
+          <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
+        </div>
+        <span class="err-msg" id="errTerms" style="margin-top:-12px;margin-bottom:12px;">Please accept the terms.</span>
+        <button type="submit" class="btn-submit">Create Account →</button>
+      </form>
+      <div class="divider"><span>or sign up with</span></div>
+      <div class="social-btns">
+        <a href="#" class="btn-social"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="16" alt="Google"> Google</a>
+        <a href="#" class="btn-social"><i class="fab fa-github" style="font-size:15px"></i> GitHub</a>
+      </div>
+      <p class="login-link">Already have an account? <a href="login.html">Sign in</a></p>
+    </div>
+  </div>
+</div>
+<!-- Toast -->
+<div class="toast-box" id="toastBox"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script>
+  function togglePw(id, iconId) {
+    const inp = document.getElementById(id);
+    const ico = document.getElementById(iconId);
+    if (inp.type === 'password') { inp.type = 'text'; ico.classList.replace('fa-eye','fa-eye-slash'); }
+    else { inp.type = 'password'; ico.classList.replace('fa-eye-slash','fa-eye'); }
+  }
+
+  const pwInput = document.getElementById('password');
+  pwInput.addEventListener('input', function() {
+    const v = this.value;
+    const str = document.getElementById('pwStrength');
+    const label = document.getElementById('pwLabel');
+    const bars = [document.getElementById('bar1'),document.getElementById('bar2'),document.getElementById('bar3'),document.getElementById('bar4')];
+    bars.forEach(b => b.className = 'pw-bar');
+    if (!v) { str.style.display='none'; return; }
+    str.style.display='block';
+    let score = 0;
+    if (v.length >= 8) score++;
+    if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+    if (/\d/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    const cls = ['active-weak','active-fair','active-good','active-strong'];
+    const lbl = ['Weak','Fair','Good','Strong'];
+    for (let i=0;i<score;i++) bars[i].classList.add(cls[score-1]);
+    label.textContent = lbl[score-1] || 'Weak';
+    label.style.color = ['#e05252','#f0a500','#e8b84b','#4caf85'][score-1] || '#e05252';
+  });
+
+  function showErr(id, show) {
+    const el = document.getElementById(id);
+    if (show) el.classList.add('show'); else el.classList.remove('show');
+  }
+  function setValidity(inp, valid) {
+    inp.classList.remove('is-valid','is-invalid');
+    inp.classList.add(valid ? 'is-valid' : 'is-invalid');
+  }
+  function showToast(msg, type='success') {
+    const t = document.getElementById('toastBox');
+    const m = document.getElementById('toastMsg');
+    t.className = 'toast-box ' + type;
+    m.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  document.getElementById('signupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const fn = document.getElementById('firstName').value.trim();
+    const ln = document.getElementById('lastName').value.trim();
+    const un = document.getElementById('username').value.trim();
+    const em = document.getElementById('email').value.trim();
+    const pw = document.getElementById('password').value;
+    const cp = document.getElementById('confirmPw').value;
+    const tc = document.getElementById('terms').checked;
+
+    let valid = true;
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const pwRe = /^(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$/;
+    const unRe = /^[A-Za-z0-9_]{3,16}$/;
+
+    if (!fn) { showErr('errFirst',true); setValidity(document.getElementById('firstName'),false); valid=false; }
+    else { showErr('errFirst',false); setValidity(document.getElementById('firstName'),true); }
+    if (!ln) { showErr('errLast',true); setValidity(document.getElementById('lastName'),false); valid=false; }
+    else { showErr('errLast',false); setValidity(document.getElementById('lastName'),true); }
+    if (!unRe.test(un)) { showErr('errUsername',true); setValidity(document.getElementById('username'),false); valid=false; }
+    else { showErr('errUsername',false); setValidity(document.getElementById('username'),true); }
+    if (!emailRe.test(em)) { showErr('errEmail',true); setValidity(document.getElementById('email'),false); valid=false; }
+    else { showErr('errEmail',false); setValidity(document.getElementById('email'),true); }
+    if (!pwRe.test(pw)) { showErr('errPassword',true); setValidity(document.getElementById('password'),false); valid=false; }
+    else { showErr('errPassword',false); setValidity(document.getElementById('password'),true); }
+    if (pw !== cp || !cp) { showErr('errConfirm',true); setValidity(document.getElementById('confirmPw'),false); valid=false; }
+    else { showErr('errConfirm',false); setValidity(document.getElementById('confirmPw'),true); }
+    if (!tc) { showErr('errTerms',true); valid=false; } else showErr('errTerms',false);
+
+    if (valid) {
+      const users = JSON.parse(localStorage.getItem('qv_users') || '[]');
+      if (users.find(u => u.email === em)) { showToast('Email already registered.', 'error'); return; }
+      users.push({ firstName: fn, lastName: ln, username: un, email: em, password: pw });
+      localStorage.setItem('qv_users', JSON.stringify(users));
+      showToast('Account created! Redirecting…', 'success');
+      setTimeout(() => window.location.href = 'login.html', 2000);
+    }
+  });
+</script>
+</body>
+</html>

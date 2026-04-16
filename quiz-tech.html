@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical Quiz – QuizVerse</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="quiz-shared.css" rel="stylesheet">
+<style>
+  .question-text { font-family:'DM Mono','Courier New',monospace; font-size:16px; }
+  .code-snippet {
+    background:var(--ink); color:#e8e0d0; padding:14px 18px; border-radius:10px;
+    font-family:'DM Mono','Courier New',monospace; font-size:13px; margin:12px 0;
+    border-left:3px solid var(--gold); overflow-x:auto; white-space:pre;
+  }
+  [data-theme="dark"] .code-snippet { background:#0a0a12; border-color:var(--gold); }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-icon">🧠</div>
+    <span class="nav-name">QuizVerse</span>
+  </a>
+  <div class="nav-right">
+    <button class="btn-sound" id="soundToggle" title="Toggle sound">🔊</button>
+    <button class="btn-dm" id="dmToggle"><i class="fas fa-moon" id="dmIcon"></i></button>
+    <a href="index.html" class="btn-back">← Home</a>
+  </div>
+</nav>
+
+<div class="instruction-modal" id="instructionModal">
+  <div class="modal-box">
+    <span class="modal-icon">💻</span>
+    <h2>Technical Quiz</h2>
+    <p>Programming concepts, algorithms, data structures, networking, OS, databases — 20 intermediate-to-advanced questions.</p>
+    <ul class="modal-rules">
+      <li><span>📝</span> 20 technical questions</li>
+      <li><span>⏱️</span> 45 seconds per question</li>
+      <li><span>🏆</span> 5 points per correct answer (100 total)</li>
+      <li><span>💡</span> Explanations for every answer</li>
+      <li><span>💾</span> Score saved to leaderboard</li>
+    </ul>
+    <button class="btn-start" id="startBtn">Start Quiz →</button>
+  </div>
+</div>
+
+<div class="quiz-page-wrap" id="quizContainer" style="display:none">
+  <div class="quiz-header">
+    <div class="quiz-category">💻 Technical</div>
+    <div class="quiz-meta">
+      <span id="questionNum">1 / 20</span>
+      <span class="score-badge">Score: <span id="currentScore">0</span></span>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+  <div class="timer-wrap">
+    <div class="timer-svg-wrap">
+      <svg width="60" height="60" viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="20" fill="none" stroke="var(--border)" stroke-width="5"/>
+        <circle id="timerRing" cx="30" cy="30" r="20" fill="none" stroke="#4c82ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-num" id="timerDisplay">45</div>
+    </div>
+  </div>
+  <div class="question-card">
+    <div class="question-text" id="questionText">Loading…</div>
+  </div>
+  <div class="feedback-banner" id="feedbackBanner"></div>
+  <div class="options-grid" id="optionsGrid"></div>
+</div>
+
+<div class="quiz-page-wrap" id="resultContainer" style="display:none"></div>
+
+<script>
+window.QUIZ_CONFIG = { category:'Technical', timePerQuestion:45, pointsPerQuestion:5 };
+window.QUIZ_DATA = [
+  { question:"What does 'HTTP' stand for?", options:["HyperText Transfer Protocol","High Transfer Text Process","Hosted Text Transfer Protocol","HyperText Transmission Process"], correctIndex:0, explanation:"HTTP (HyperText Transfer Protocol) is the foundation of data communication on the Web." },
+  { question:"Which data structure operates on a LIFO (Last In, First Out) principle?", options:["Queue","Stack","Linked List","Tree"], correctIndex:1, explanation:"A Stack follows LIFO — the last element pushed is the first to be popped." },
+  { question:"What is the time complexity of binary search on a sorted array?", options:["O(n)","O(n²)","O(log n)","O(1)"], correctIndex:2, explanation:"Binary search halves the search space each step, giving O(log n) complexity." },
+  { question:"In object-oriented programming, what does 'polymorphism' mean?", options:["Multiple inheritance","Hiding implementation details","Ability of one interface to represent different underlying forms","Converting data types"], correctIndex:2, explanation:"Polymorphism allows objects of different classes to be treated as instances of a common interface." },
+  { question:"What does 'SQL' stand for?", options:["Structured Query Language","Simple Question Language","Sequential Query Logic","Structured Question Logic"], correctIndex:0, explanation:"SQL (Structured Query Language) is used to manage relational databases." },
+  { question:"Which sorting algorithm has an average time complexity of O(n log n)?", options:["Bubble Sort","Insertion Sort","Merge Sort","Selection Sort"], correctIndex:2, explanation:"Merge Sort consistently achieves O(n log n) using the divide-and-conquer approach." },
+  { question:"What is the purpose of a primary key in a database?", options:["Speed up queries","Uniquely identify each record","Encrypt data","Link to another table"], correctIndex:1, explanation:"A primary key uniquely identifies each row in a table and cannot be NULL." },
+  { question:"What does 'RAM' stand for in computing?", options:["Read Access Memory","Random Access Memory","Rapid Application Memory","Runtime Accessible Memory"], correctIndex:1, explanation:"RAM (Random Access Memory) is volatile memory used for temporary data storage while a computer runs." },
+  { question:"Which HTTP method is used to submit form data to a server?", options:["GET","DELETE","PUT","POST"], correctIndex:3, explanation:"POST sends data in the request body, used for creating/submitting resources." },
+  { question:"What is a 'deadlock' in operating systems?", options:["System crash","Two processes waiting indefinitely for each other's resources","Memory overflow","CPU overload"], correctIndex:1, explanation:"A deadlock occurs when two or more processes hold resources the other needs, creating a standstill." },
+  { question:"In CSS, what does 'specificity' determine?", options:["Animation speed","Which CSS rule applies when multiple match","Color rendering","Box model size"], correctIndex:1, explanation:"CSS specificity determines which rule takes priority: inline > ID > class > element." },
+  { question:"What is the output of: console.log(typeof null) in JavaScript?", options:["'null'","'undefined'","'object'","'boolean'"], correctIndex:2, explanation:"typeof null returns 'object' — a known JavaScript bug present since its early design." },
+  { question:"Which of these is NOT a valid HTTP status code?", options:["200 OK","404 Not Found","503 Service Unavailable","601 Timeout"], correctIndex:3, explanation:"601 is not a standard HTTP status code. Standard timeout is 408 (Request Timeout)." },
+  { question:"In Python, what does 'list comprehension' do?", options:["Imports a list module","Creates a new list from an existing iterable","Sorts a list","Copies a list"], correctIndex:1, explanation:"List comprehensions like [x*2 for x in range(5)] create new lists concisely." },
+  { question:"What is a 'foreign key' in relational databases?", options:["An encrypted primary key","A key from another table that creates a relationship","A composite index","A virtual column"], correctIndex:1, explanation:"A foreign key references a primary key in another table, enforcing referential integrity." },
+  { question:"What does 'DNS' stand for?", options:["Dynamic Network System","Domain Name System","Data Network Service","Distributed Node Server"], correctIndex:1, explanation:"DNS (Domain Name System) translates human-readable domain names to IP addresses." },
+  { question:"Which design pattern ensures a class has only one instance?", options:["Factory","Observer","Singleton","Decorator"], correctIndex:2, explanation:"The Singleton pattern restricts instantiation of a class to a single instance, with a global access point." },
+  { question:"In Big O notation, what is the space complexity of an iterative factorial function?", options:["O(n)","O(log n)","O(n²)","O(1)"], correctIndex:3, explanation:"An iterative loop uses constant extra space O(1), unlike recursive which uses O(n) stack space." },
+  { question:"What is the main purpose of a 'CDN' (Content Delivery Network)?", options:["Encrypt website data","Store database backups","Distribute content from geographically closer servers","Manage DNS records"], correctIndex:2, explanation:"CDNs cache content at edge servers worldwide to reduce latency for end users." },
+  { question:"Which keyword in Java is used to prevent a method from being overridden?", options:["static","abstract","final","private"], correctIndex:2, explanation:"'final' methods in Java cannot be overridden by subclasses." },
+];
+</script>
+<script src="quiz-engine.js"></script>
+<script>QuizEngine.init();</script>
+</body>
+</html>

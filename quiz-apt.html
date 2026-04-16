@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aptitude Quiz – QuizVerse</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="quiz-shared.css" rel="stylesheet">
+<style>
+  .question-text { font-size:17px; line-height:1.6; }
+  .math-note { font-size:12px; color:var(--muted); margin-top:8px; font-style:italic; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-icon">🧠</div>
+    <span class="nav-name">QuizVerse</span>
+  </a>
+  <div class="nav-right">
+    <button class="btn-sound" id="soundToggle" title="Toggle sound">🔊</button>
+    <button class="btn-dm" id="dmToggle"><i class="fas fa-moon" id="dmIcon"></i></button>
+    <a href="index.html" class="btn-back">← Home</a>
+  </div>
+</nav>
+
+<div class="instruction-modal" id="instructionModal">
+  <div class="modal-box">
+    <span class="modal-icon">🔢</span>
+    <h2>Aptitude Quiz</h2>
+    <p>Quantitative reasoning, logical deduction, data interpretation, and numerical ability — 20 questions to test your analytical mind.</p>
+    <ul class="modal-rules">
+      <li><span>📝</span> 20 aptitude questions</li>
+      <li><span>⏱️</span> 60 seconds per question</li>
+      <li><span>🏆</span> 5 points per correct answer (100 total)</li>
+      <li><span>🔢</span> Calculator permitted (mental math advised)</li>
+      <li><span>💾</span> Progress saved automatically</li>
+    </ul>
+    <button class="btn-start" id="startBtn">Start Quiz →</button>
+  </div>
+</div>
+
+<div class="quiz-page-wrap" id="quizContainer" style="display:none">
+  <div class="quiz-header">
+    <div class="quiz-category">🔢 Aptitude</div>
+    <div class="quiz-meta">
+      <span id="questionNum">1 / 20</span>
+      <span class="score-badge">Score: <span id="currentScore">0</span></span>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+  <div class="timer-wrap">
+    <div class="timer-svg-wrap">
+      <svg width="60" height="60" viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="20" fill="none" stroke="var(--border)" stroke-width="5"/>
+        <circle id="timerRing" cx="30" cy="30" r="20" fill="none" stroke="#4caf85" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-num" id="timerDisplay">60</div>
+    </div>
+  </div>
+  <div class="question-card">
+    <div class="question-text" id="questionText">Loading…</div>
+  </div>
+  <div class="feedback-banner" id="feedbackBanner"></div>
+  <div class="options-grid" id="optionsGrid"></div>
+</div>
+
+<div class="quiz-page-wrap" id="resultContainer" style="display:none"></div>
+
+<script>
+window.QUIZ_CONFIG = { category:'Aptitude', timePerQuestion:60, pointsPerQuestion:5 };
+window.QUIZ_DATA = [
+  { question:"If a train travels 360 km in 4 hours, what is its speed in km/h?", options:["80 km/h","90 km/h","100 km/h","72 km/h"], correctIndex:1, explanation:"Speed = Distance ÷ Time = 360 ÷ 4 = 90 km/h." },
+  { question:"What is 15% of 240?", options:["32","36","40","48"], correctIndex:1, explanation:"15% of 240 = (15/100) × 240 = 36." },
+  { question:"A and B can complete a job in 12 days and 18 days respectively. How many days will they take together?", options:["6.4 days","7.2 days","8 days","9 days"], correctIndex:1, explanation:"Combined rate: 1/12 + 1/18 = 3/36 + 2/36 = 5/36. Time = 36/5 = 7.2 days." },
+  { question:"The ratio of boys to girls in a class is 3:2. If there are 30 boys, how many students are there in total?", options:["45","50","55","60"], correctIndex:1, explanation:"If 3 parts = 30 boys, then 1 part = 10. Total = 5 parts = 50 students." },
+  { question:"Find the next number in the series: 2, 6, 12, 20, 30, ?", options:["40","42","44","46"], correctIndex:1, explanation:"Differences: 4,6,8,10,12... Next = 30+12 = 42. Pattern: n(n+1)." },
+  { question:"If the simple interest on Rs.2000 for 3 years is Rs.300, what is the rate per annum?", options:["4%","5%","6%","7%"], correctIndex:1, explanation:"SI = P×R×T/100 → 300 = 2000×R×3/100 → R = 300×100/(2000×3) = 5%." },
+  { question:"A shopkeeper marks goods at 20% above cost price and gives 10% discount. What is his profit %?", options:["8%","10%","12%","9%"], correctIndex:0, explanation:"If CP=100, SP=120. After 10% discount: SP=120×0.9=108. Profit=8%." },
+  { question:"What is the LCM of 12, 18, and 24?", options:["72","36","48","96"], correctIndex:0, explanation:"LCM(12,18,24) = 72. LCM(12,18)=36; LCM(36,24)=72." },
+  { question:"In a group of 70 people, 37 like tea and 52 like coffee. How many like both?", options:["17","19","21","15"], correctIndex:1, explanation:"Using inclusion-exclusion: n(T∪C) = n(T)+n(C)-n(T∩C) → 70 = 37+52-x → x = 19." },
+  { question:"If WORK = 4 and PLAY = 4, what does COMPUTER = ?", options:["7","8","9","10"], correctIndex:1, explanation:"Each word equals the number of letters: COMPUTER has 8 letters." },
+  { question:"A car covers a distance at 60 km/h and returns at 40 km/h. What is the average speed for the entire journey?", options:["48 km/h","50 km/h","52 km/h","54 km/h"], correctIndex:0, explanation:"Avg speed = 2×60×40/(60+40) = 4800/100 = 48 km/h (harmonic mean)." },
+  { question:"What is the value of √(0.0016)?", options:["0.04","0.4","0.004","0.0004"], correctIndex:0, explanation:"√(0.0016) = √(16/10000) = 4/100 = 0.04." },
+  { question:"If 6 workers can build a wall in 10 days, how many days will 4 workers take?", options:["12","14","15","16"], correctIndex:2, explanation:"Workers × Days = constant. 6×10 = 4×D → D = 60/4 = 15 days." },
+  { question:"Find the odd one out: 2, 5, 10, 17, 26, 37, 50, 64", options:["37","50","64","26"], correctIndex:2, explanation:"Pattern: 1²+1, 2²+1, 3²+1... gives 2,5,10,17,26,37,50,65. 64 should be 65." },
+  { question:"A person's age is 5 times his son's age. 4 years ago the person was 9 times his son's age. What is the son's current age?", options:["6","8","10","12"], correctIndex:1, explanation:"Let son=x, person=5x. 4 years ago: 5x-4 = 9(x-4) → 5x-4 = 9x-36 → 4x=32 → x=8." },
+  { question:"What is the compound interest on Rs.8000 at 10% per annum for 2 years?", options:["Rs.1600","Rs.1680","Rs.1764","Rs.1800"], correctIndex:1, explanation:"A = 8000×(1.1)² = 8000×1.21 = 9680. CI = 9680-8000 = Rs.1680." },
+  { question:"If a:b = 2:3 and b:c = 4:5, then a:c = ?", options:["8:15","6:10","2:5","3:5"], correctIndex:0, explanation:"a:b:c = 2×4 : 3×4 : 3×5 = 8:12:15. So a:c = 8:15." },
+  { question:"The number 345 is divisible by which of the following?", options:["7","11","3","13"], correctIndex:2, explanation:"3+4+5=12. Since 12 is divisible by 3, the number 345 is divisible by 3." },
+  { question:"In a queue, Rohit is 8th from the front and 12th from the back. How many people are in the queue?", options:["18","19","20","21"], correctIndex:1, explanation:"Total = Position from front + Position from back - 1 = 8+12-1 = 19." },
+  { question:"If 40% of a number is 120, what is 70% of that number?", options:["180","200","210","240"], correctIndex:2, explanation:"40% = 120 → Number = 300. 70% of 300 = 210." },
+];
+</script>
+<script src="quiz-engine.js"></script>
+<script>QuizEngine.init();</script>
+</body>
+</html>
